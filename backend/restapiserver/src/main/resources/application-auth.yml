@@ -2,5 +2,6 @@ jwt:
   header: Authorization
   secret: REDACTED
   cookieName: moggozi
-  accessExpirationInMs: 3600000        # Access 토큰 만료 시간(ms)
+  accessExpirationInMs: 36000000        # Access 토큰 만료 시간(ms) = 5시간
   refreshExpirationInMs: 86400000       # Refresh 토큰 만료 시간(ms) = 1일 (24시간)
+
