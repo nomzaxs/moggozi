@@ -14,6 +14,6 @@ import javax.validation.constraints.NotBlank;
 public class PasswordRequest {
 
     @NotBlank
-    private String username; // email 주소
+    private String username;
 
 }
