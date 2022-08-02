@@ -25,13 +25,15 @@ public class ChallengeResponseDto {
     private int level;
     private List<StageResponseDto> stageList;
     private int likeNum;
-    private List<Review> reviewList;
+    private List<ReviewResponseDto> reviewList;
     private List<TagResponseDto> hobbyList;
     private int userProgress;
 
     private LocalDateTime createdTime;
 
     private LocalDateTime modifiedTime;
+
+    private String description;
 
     public ChallengeResponseDto(Challenge challenge){
         this.id = challenge.getId();
@@ -47,9 +49,15 @@ public class ChallengeResponseDto {
             this.stageList.add(stageResponseDto);
         }
         this.likeNum = challenge.getChallengeLikeList().size();
-        this.reviewList = challenge.getReviewList();
+        this.reviewList = new ArrayList<>();
+        for(int i = 0; i < challenge.getReviewList().size(); i++){
+            Review review = challenge.getReviewList().get(i);
+            ReviewResponseDto reviewResponseDto = new ReviewResponseDto(review);
+            this.reviewList.add(reviewResponseDto);
+        }
         this.hobbyList = new ArrayList<>();
         this.userProgress = 0;
+        this.description = challenge.getDescription();
         this.createdTime = challenge.getCreated_date();
         this.modifiedTime = challenge.getModified_date();
     }
