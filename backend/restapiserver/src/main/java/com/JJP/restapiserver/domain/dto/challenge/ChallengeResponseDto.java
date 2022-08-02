@@ -33,6 +33,8 @@ public class ChallengeResponseDto {
 
     private LocalDateTime modifiedTime;
 
+    private String description;
+
     public ChallengeResponseDto(Challenge challenge){
         this.id = challenge.getId();
         this.writer = new Writer(challenge.getMember().getId(), challenge.getMember().getFullname());
@@ -55,6 +57,7 @@ public class ChallengeResponseDto {
         }
         this.hobbyList = new ArrayList<>();
         this.userProgress = 0;
+        this.description = challenge.getDescription();
         this.createdTime = challenge.getCreated_date();
         this.modifiedTime = challenge.getModified_date();
     }
