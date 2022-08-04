@@ -13,6 +13,7 @@ spring:
           google:
             client-id: REDACTED
             client-secret: REDACTED
+            redirect-uri: "https://i7c201.p.ssafy.io:443/login/oauth2/code/google"
             scope: profile, email
 
           naver:
@@ -62,7 +63,7 @@ spring:
 
 springdoc:
   version: '@project.version@'
-  api-docs:
+  api-docs:/
     path: /api-docs
   default-consumes-media-type: application/json
   default-produces-media-type: application/json
