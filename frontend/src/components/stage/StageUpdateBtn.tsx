@@ -15,7 +15,7 @@ const StageUpdateBtn: React.FC<{ stage: StageState }> = ({ stage }) => {
 
   return (
     <div>
-      <button></button>
+      <button onClick={openModal}>수정</button>
       <Modal open={modalOpen} close={closeModal} header="스테이지 수정">
         <StageUpdateForm stage={stage} />
       </Modal>
