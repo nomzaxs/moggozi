@@ -13,6 +13,7 @@ spring:
           google:
             client-id: REDACTED
             client-secret: REDACTED
+            redirect-uri: "https://i7c201.p.ssafy.io:443/login/oauth2/code/google"
             scope: profile, email
 
           naver:
@@ -55,6 +56,16 @@ spring:
     properties:
       mail.smtp.auth: true
       mail.smtp.ssl.enable: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 3MB
+
+
+properties:
+  profile: ../img/profile/
+
 
 #  mvc:
 #    pathmatch:
