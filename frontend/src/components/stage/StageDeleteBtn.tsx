@@ -2,7 +2,7 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
 import { fetchStages, stageDelete } from "../../lib/withTokenApi";
-import { fetchStage } from "../../store/stage";
+import { stageFetch } from "../../store/stage";
 
 const StageDeleteBtn: React.FC<{ id: number }> = ({ id }) => {
   const dispatch = useDispatch();
@@ -15,7 +15,7 @@ const StageDeleteBtn: React.FC<{ id: number }> = ({ id }) => {
         alert("삭제가 완료되었습니다.");
         fetchStages(Number(challengeId!))
           .then((res) => {
-            dispatch(fetchStage(res));
+            dispatch(stageFetch(res));
           })
           .catch((err) => {
             alert(err.response);
