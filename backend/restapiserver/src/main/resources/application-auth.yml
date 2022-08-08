@@ -13,7 +13,7 @@ spring:
           google:
             client-id: REDACTED
             client-secret: REDACTED
-            redirect-uri: "https://i7c201.p.ssafy.io/api/login/oauth2/code/google"
+            redirect-uri: "https://i7c201.p.ssafy.io/api/login/oauth2/client/google"
             scope: profile, email
 
           naver:
