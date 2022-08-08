@@ -9,6 +9,8 @@ import { updateUserApi } from "../../lib/withTokenApi";
 import { useSelector } from "react-redux";
 import UserImgForm from "./UserImgForm";
 
+import styles from "./EditUserInfoForm.module.scss";
+
 // html input 태그에서 value의 type에 null이 매칭이 안되서 임의로 undefined로 수정하였습니다.
 interface UserEditState {
   username: string | undefined;
@@ -63,90 +65,94 @@ const EditUserInfoForm: React.FC = () => {
   }, [isLoggedIn, navigate]);
 
   return (
-    <div>
-      <h3>EditUserInfoForm form</h3>
-      <div>
-        <button
-          onClick={() => {
-            navigate("/account/withdrawal");
-          }}
-        >
-          회원탈퇴
-        </button>
-        <form>
-          <div>
-            <label htmlFor="email">이메일 : </label>
-            <input
-              type="text"
-              required
-              id="email"
-              value={option.username}
-              onChange={(event) => {
-                setOption({ ...option, username: event.target.value });
+    <div className={styles.center}>
+      <div className={styles.form}>
+        <div className={styles.card}>
+          <div className={styles.title}>
+            <div>회원정보 수정</div>
+            <button
+              onClick={() => {
+                navigate("/account/withdrawal");
               }}
-            />
+            >
+              회원탈퇴
+            </button>
           </div>
-          <div>
-            <Link to={"/account/updatePw"}>비밀번호 변경하기</Link>
-          </div>
-          <div>
-            <label htmlFor="username">이름 : </label>
-            <input
-              type="text"
-              required
-              id="username"
-              value={option.fullname}
-              onChange={(event) => {
-                setOption({ ...option, fullname: event.target.value });
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="nickname">별명 : </label>
-            <input
-              type="text"
-              required
-              id="nickname"
-              value={option.nickname}
-              onChange={(event) => {
-                setOption({ ...option, nickname: event.target.value });
-              }}
-            />
-          </div>{" "}
-          <div>
-            <label htmlFor="introduce">한줄 소개 : </label>
-            <textarea
-              required
-              id="introduce"
-              value={option.introduce}
-              onChange={(event) => {
-                setOption({ ...option, introduce: event.target.value });
-              }}
-            />
-          </div>{" "}
-          <div>
-            <label htmlFor="is_private">프로필 공개 여부 : </label>
-            <input
-              type="checkbox"
-              required
-              checked={!!option.isPrivate}
-              id="is_private"
-              onChange={(event) => {
-                let prevIsPrivate = option.isPrivate;
-                if (prevIsPrivate) {
-                  prevIsPrivate = 0;
-                } else {
-                  prevIsPrivate = 1;
-                }
-                setOption({ ...option, isPrivate: prevIsPrivate });
-              }}
-            />
-          </div>{" "}
-          <UserImgForm />
-          <button type="button" onClick={submitHandler}>
-            Change my Info
-          </button>
-        </form>
+          <form>
+            <div>
+              <label htmlFor="email">이메일 : </label>
+              <input
+                type="text"
+                required
+                id="email"
+                value={option.username}
+                onChange={(event) => {
+                  setOption({ ...option, username: event.target.value });
+                }}
+              />
+            </div>
+            <div>
+              <Link to={"/account/updatePw"}>비밀번호 변경하기</Link>
+            </div>
+            <div>
+              <label htmlFor="username">이름 : </label>
+              <input
+                type="text"
+                required
+                id="username"
+                value={option.fullname}
+                onChange={(event) => {
+                  setOption({ ...option, fullname: event.target.value });
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="nickname">별명 : </label>
+              <input
+                type="text"
+                required
+                id="nickname"
+                value={option.nickname}
+                onChange={(event) => {
+                  setOption({ ...option, nickname: event.target.value });
+                }}
+              />
+            </div>{" "}
+            <div>
+              <label htmlFor="introduce">한줄 소개 : </label>
+              <textarea
+                required
+                id="introduce"
+                value={option.introduce}
+                onChange={(event) => {
+                  setOption({ ...option, introduce: event.target.value });
+                }}
+              />
+            </div>{" "}
+            <div>
+              <label htmlFor="is_private">프로필 공개 여부 : </label>
+              <input
+                type="checkbox"
+                required
+                checked={!!option.isPrivate}
+                id="is_private"
+                onChange={(event) => {
+                  let prevIsPrivate = option.isPrivate;
+                  if (prevIsPrivate) {
+                    prevIsPrivate = 0;
+                  } else {
+                    prevIsPrivate = 1;
+                  }
+                  setOption({ ...option, isPrivate: prevIsPrivate });
+                }}
+              />
+            </div>{" "}
+            <UserImgForm />
+            <button type="button" onClick={submitHandler}>
+              Change my Info
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );
