@@ -18,7 +18,7 @@ const PostModal = (props: Props): ReactElement => {
   }, []);
 
   return (
-    <div className={styles.postModal} >
+    <div className={styles.postModal} onClick={close} >
       <div
         className={
           open ? `${styles.openModal} ${styles.modal}` : `${styles.modal}`
@@ -26,7 +26,7 @@ const PostModal = (props: Props): ReactElement => {
       >
         {/* <div className={open ? 'openModal modal' : 'modal'}> */}
         {open ? (
-          <section>
+          <section onClick={(event) => { event.stopPropagation();}}>
             {props.children}
               {/* <button className="close" onClick={close}>
                 &times;
