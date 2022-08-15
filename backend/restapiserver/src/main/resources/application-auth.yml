@@ -13,6 +13,7 @@ spring:
           google:
             client-id: REDACTED
             client-secret: REDACTED
+            redirect-uri: "https://i7c201.p.ssafy.io/api/login/oauth2/code/google"
             scope: profile, email
 
           naver:
@@ -20,7 +21,7 @@ spring:
             client-secret: REDACTED
             client-authentication-method: POST
             authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/{action}/oauth2/code/{registrationId}"
+            redirect-uri: "https://i7c201.p.ssafy.io/api/login/oauth2/code/naver"
             scope: name, email, profile_image
             client-name: Naver
 
@@ -29,7 +30,7 @@ spring:
             client-secret: REDACTED
             client-authentication-method: POST
             authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/{action}/oauth2/code/{registrationId}"
+            redirect-uri: "https://i7c201.p.ssafy.io/api/login/oauth2/code/kakao"
             scope: profile_nickname, profile_image, account_email
             client-name: Kakao
 
@@ -55,6 +56,16 @@ spring:
     properties:
       mail.smtp.auth: true
       mail.smtp.ssl.enable: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 3MB
+
+
+properties:
+  user: ../img/user/
+
 
 #  mvc:
 #    pathmatch:
